@@ -1,0 +1,37 @@
+---
+description: Security best practices and vulnerability prevention
+alwaysApply: false
+---
+# Security Best Practices
+
+## Secrets Management
+- NEVER hardcode API keys, passwords, or tokens in code
+- Use environment variables with proper .env configuration
+- Store sensitive data in secure vaults (AWS Secrets Manager, Azure Key Vault)
+- Add all secret files to .gitignore and .cursorignore
+
+## Input Validation & Sanitization
+- Validate and sanitize ALL user input
+- Use parameterized queries for database operations
+- Implement proper schema validation (Zod, Joi, etc.)
+- Escape output in HTML, JS, and SQL contexts
+
+## Authentication & Authorization
+- Use secure authentication frameworks - never roll your own
+- Implement proper session management
+- Store passwords using strong, salted hashes (Argon2, bcrypt)
+- Implement RBAC (Role-Based Access Control) for sensitive operations
+- Follow principle of least privilege
+
+## Dangerous Functions
+- NEVER use eval(), exec(), or new Function()
+- Avoid innerHTML - use textContent or proper sanitization
+- Implement Content Security Policy (CSP) headers
+- Use HTTPS for all production communications
+
+## API Security
+- Implement rate limiting on all endpoints
+- Use proper CORS configuration
+- Validate API inputs with schemas
+- Implement proper error handling without information leakage
+- Use API versioning and proper HTTP status codes

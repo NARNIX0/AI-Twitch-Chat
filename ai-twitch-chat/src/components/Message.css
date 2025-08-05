@@ -1,0 +1,146 @@
+/* Individual Message Styling */
+.message {
+  padding: 4px 12px;
+  line-height: 1.4;
+  font-size: 13px;
+  word-wrap: break-word;
+  color: #efeff1;
+  display: block;
+  margin-bottom: 2px;
+  min-height: auto;
+}
+
+.message-line {
+  display: block;
+}
+
+.message-prefix {
+  display: inline;
+}
+
+.message-content-wrapper {
+  display: inline;
+}
+
+.message:hover {
+  background-color: rgba(70, 70, 73, 0.15);
+}
+
+.message-badges {
+  display: inline;
+  margin-right: 4px;
+}
+
+.message-badges .badge {
+  margin-right: 2px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1;
+  vertical-align: middle;
+  width: 16px;
+  height: 16px;
+  text-align: center;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.badge-subscriber {
+  background-color: #9146ff;
+}
+
+.badge-moderator {
+  background-color: #00ad03;
+}
+
+.badge-vip {
+  background-color: #e91916;
+}
+
+.message-username {
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline;
+}
+
+.message-username:hover {
+  text-decoration: underline;
+}
+
+.message-separator {
+  color: #efeff1;
+  display: inline;
+}
+
+.message-content {
+  color: #efeff1;
+  word-break: break-word;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  display: inline;
+}
+
+.message-type-indicator {
+  color: #adadb8;
+  font-size: 10px;
+  font-weight: 600;
+  margin-left: 6px;
+  opacity: 0.7;
+  font-family: 'Courier New', monospace;
+  display: inline;
+}
+
+/* Message Type Styles */
+.message-system {
+  background-color: rgba(0, 173, 3, 0.05);
+  border-left: 3px solid #00ad03;
+  padding-left: 9px;
+}
+
+.message-error {
+  background-color: rgba(255, 107, 107, 0.1);
+  border-left: 3px solid #ff6b6b;
+  padding-left: 9px;
+  animation: errorPulse 1s ease-in-out;
+}
+
+.message-debug {
+  background-color: rgba(145, 70, 255, 0.05);
+  border-left: 3px solid #9146ff;
+  padding-left: 9px;
+  opacity: 0.8;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+}
+
+/* AI responses now look like regular chat messages */
+
+/* Error message animation */
+@keyframes errorPulse {
+  0% {
+    background-color: rgba(255, 107, 107, 0.2);
+  }
+  50% {
+    background-color: rgba(255, 107, 107, 0.05);
+  }
+  100% {
+    background-color: rgba(255, 107, 107, 0.1);
+  }
+}
+
+/* Compact layout for mobile */
+@media (max-width: 480px) {
+  .message {
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+  
+  .message-content {
+    line-height: 1.3;
+  }
+}

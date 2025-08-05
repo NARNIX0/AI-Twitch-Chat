@@ -1,0 +1,91 @@
+.session-indicator {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid #9146ff;
+  border-radius: 6px;
+  min-width: 200px;
+  font-size: 11px;
+  box-shadow: 0 2px 8px rgba(145, 70, 255, 0.3);
+}
+
+.session-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+  color: #efeff1;
+}
+
+.session-icon {
+  font-size: 14px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.session-text {
+  color: #9146ff;
+  font-size: 12px;
+}
+
+.session-details {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.session-timer {
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  color: #efeff1;
+  font-size: 12px;
+  min-width: 35px;
+}
+
+.session-progress-bar {
+  flex: 1;
+  height: 4px;
+  background: #464649;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.session-progress-fill {
+  height: 100%;
+  transition: width 0.3s ease, background-color 0.3s ease;
+  border-radius: 2px;
+}
+
+.session-hint {
+  color: #adadb8;
+  font-style: italic;
+  font-size: 10px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+  .session-indicator {
+    min-width: 180px;
+    font-size: 10px;
+  }
+  
+  .session-text {
+    font-size: 11px;
+  }
+  
+  .session-timer {
+    font-size: 11px;
+  }
+  
+  .session-hint {
+    font-size: 9px;
+  }
+}

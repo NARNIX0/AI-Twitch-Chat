@@ -1,0 +1,36 @@
+# Add directories or file patterns to ignore during indexing (e.g. foo/ or *.csv)
+# Security - Never send to AI
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.crt
+secrets/
+private/
+config/secrets/
+
+# Large files that would waste context
+node_modules/
+dist/
+build/
+*.log
+*.sqlite
+*.db
+
+# Generated files  
+coverage/
+.nyc_output/
+*.map
+*.min.js
+*.bundle.js
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db

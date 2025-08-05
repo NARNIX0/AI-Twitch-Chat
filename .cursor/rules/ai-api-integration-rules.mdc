@@ -1,0 +1,77 @@
+---
+description: Best practices for AI API integration and error handling
+alwaysApply: false
+---
+# AI API Integration Best Practices
+
+## API Client Setup
+- Use factory pattern for creating API client instances with different configurations
+- Store API keys in environment variables only
+- Implement proper base URL and endpoint management
+- Use typed interfaces for all API requests and responses
+
+## Error Handling & Resilience
+- Implement retry mechanisms with exponential backoff (start with 1s, max 32s)
+- Use circuit breaker pattern for external API calls
+- Handle rate limit errors (429) with proper backoff
+- Implement timeout mechanisms (default 30s for AI APIs)
+- Log errors with sufficient context for debugging
+- Provide user-friendly error messages
+
+## Async Operations
+- Use async/await for all API calls
+- Implement proper promise handling
+- Use Promise.allSettled() for multiple concurrent calls
+- Implement proper loading states and user feedback
+
+## Performance Optimization
+- Implement request/response caching where appropriate  
+- Use streaming for large responses when supported
+- Implement request deduplication for identical calls
+- Use connection pooling for high-volume scenarios
+
+## Common Patterns
+/ Example: Robust AI API client
+class AIAPIClient {
+private baseURL: string;
+private apiKey: string;
+private timeout: number = 30000;
+
+constructor(config: APIConfig) {
+this.baseURL = config.baseURL;
+this.apiKey = config.apiKey;
+}
+
+async makeRequest<T>(endpoint: string, data: any): Promise<T> {
+const controller = new AbortController();
+const timeoutId = setTimeout(() => controller.abort(), this.timeout);
+try {
+  const response = await fetch(`${this.baseURL}${endpoint}`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${this.apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data),
+    signal: controller.signal,
+  });
+
+  clearTimeout(timeoutId);
+
+  if (!response.ok) {
+    throw new APIError(response.status, await response.text());
+  }
+
+  return await response.json();
+} catch (error) {
+  clearTimeout(timeoutId);
+  throw this.handleError(error);
+}
+}
+}
+
+## Monitoring
+- Implement proper logging for all API interactions
+- Track response times and error rates
+- Monitor API quota usage
+- Implement health checks for critical services

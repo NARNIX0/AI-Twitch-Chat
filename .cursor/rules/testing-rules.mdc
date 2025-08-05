@@ -1,0 +1,129 @@
+---
+description: Comprehensive testing standards and practices
+alwaysApply: false
+---
+# Testing Best Practices
+
+## Test Structure & Organization
+- Follow AAA pattern: Arrange, Act, Assert
+- Use descriptive test names that explain the scenario
+- Group related tests with describe blocks
+- One assertion per test when possible
+- Place tests alongside source files with .test.ts extension
+
+## Testing Principles
+- Test behavior, not implementation details
+- Write tests before implementation (TDD)
+- Ensure each test is independent and isolated
+- Use mocks to simulate external dependencies
+- Maintain high test coverage (>80%) but focus on critical paths
+
+## Unit Testing
+- Test pure functions thoroughly
+- Mock external dependencies and APIs
+- Use data-driven tests for multiple scenarios
+- Test edge cases and error conditions
+- Verify error messages and types
+
+## Integration Testing  
+- Test API endpoints with real database
+- Test component integration with React Testing Library
+- Verify data flow between layers
+- Test authentication and authorization flows
+- Use test databases for isolation
+
+## API Testing
+- Test all HTTP methods and status codes
+- Verify request/response schemas
+- Test rate limiting and timeout scenarios
+- Test authentication and authorization
+- Mock external API dependencies
+
+## Example Test Patterns
+/ Good: Comprehensive unit test
+describe('UserService', () => {
+let userService: UserService;
+let mockRepository: jest.Mocked<UserRepository>;
+
+beforeEach(() => {
+mockRepository = createMockRepository();
+userService = new UserService(mockRepository);
+});
+
+describe('createUser', () => {
+it('should create user with valid data', async () => {
+// Arrange
+const userData = { name: 'John Doe', email: 'john@example.com' };
+const expectedUser = { id: '1', ...userData, createdAt: new Date() };
+mockRepository.save.mockResolvedValue(expectedUser);
+  // Act
+  const result = await userService.createUser(userData);
+
+  // Assert
+  expect(result.success).toBe(true);
+  expect(result.data).toEqual(expectedUser);
+  expect(mockRepository.save).toHaveBeenCalledWith(userData);
+});
+
+it('should handle validation errors', async () => {
+  // Arrange
+  const invalidData = { name: '', email: 'invalid-email' };
+
+  // Act
+  const result = await userService.createUser(invalidData);
+
+  // Assert
+  expect(result.success).toBe(false);
+  expect(result.error).toBeInstanceOf(ValidationError);
+  expect(mockRepository.save).not.toHaveBeenCalled();
+});
+});
+});
+
+// Good: React component test
+describe('UserProfile', () => {
+it('displays user information when loaded', async () => {
+// Arrange
+const mockUser = { id: '1', name: 'John', email: 'john@example.com' };
+server.use(
+rest.get('/api/users/1', (req, res, ctx) => {
+return res(ctx.json(mockUser));
+})
+);
+// Act
+render(<UserProfile userId="1" />);
+
+// Assert
+expect(screen.getByText('Loading...')).toBeInTheDocument();
+
+await waitFor(() => {
+  expect(screen.getByText('John')).toBeInTheDocument();
+  expect(screen.getByText('john@example.com')).toBeInTheDocument();
+});
+});
+
+it('handles error states gracefully', async () => {
+// Arrange
+server.use(
+rest.get('/api/users/1', (req, res, ctx) => {
+return res(ctx.status(500), ctx.json({ error: 'Server error' }));
+})
+);
+// Act
+render(<UserProfile userId="1" />);
+
+// Assert
+await waitFor(() => {
+  expect(screen.getByText(/error occurred/i)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /retry/i })).toBeInTheDocument();
+});
+});
+});
+
+
+## Test Utilities
+- Create reusable test utilities and factories
+- Use MSW for API mocking in tests
+- Implement custom render functions for React tests
+- Create database seeders for integration tests
+- Use faker.js for generating test data

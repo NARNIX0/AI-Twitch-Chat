@@ -1,0 +1,29 @@
+---
+description: Core project standards and AI behavior guidelines
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# Project Context
+This project uses modern web development practices with emphasis on security, performance, and maintainability.
+
+## Code Standards
+- Use TypeScript for all new files with strict mode enabled
+- Implement functional programming patterns over classes
+- Follow explicit typing - never use 'any' type
+- Use meaningful, descriptive names for variables and functions
+- Keep functions small and focused (max 20 lines)
+- Implement proper error handling with try-catch blocks
+
+## File Organization
+- Components in `/src/components/`
+- Utilities in `/src/utils/`
+- Types in `/src/types/`
+- API calls in `/src/services/`
+- Tests alongside source files with `.test.ts` extension
+
+## Development Workflow
+- Write tests before implementation (TDD approach)
+- Run linting and formatting before commits
+- Use semantic commit messages
+- Always review generated code before accepting
